@@ -12,16 +12,20 @@ type Dict = {
 
 type Props = { lang: string; dict: Dict }
 
-// [라벨, 한국어 값, 해외(ja/en) 값 — 생략 시 한국어 값 그대로]
-const bizInfo: [string, string, string?][] = [
-  ['Company',          'HFFF Co., Ltd.'],
-  ['CEO',              '구승범', 'Koo Seungbum'],
-  ['Privacy Officer',  '구승범', 'Koo Seungbum'],
-  ['Address',          '경기도 남양주시 다산순환로 20, 10층', '10F, 20 Dasansunhwan-ro, Namyangju-si, Gyeonggi-do, Republic of Korea'],
-  ['Business Reg.',    '846-81-02489'],
-  ['E-commerce Reg.',  '2022-다산-1147', '2022-Dasan-1147'],
-  ['Escrow',           'Toss Payments · A08-260827-0001'],
-  ['Hosting',          'Vercel'],
+// 사업자 정보 — 사업자등록증과 동일하게(엑심베이·토스 심사가 사이트 하단에서 대조). 항상 펼쳐 둔다.
+// [한국어 라벨, 영문 라벨, 한국어 값, 해외(ja/en) 값 — 생략 시 한국어 값 그대로]
+const bizInfo: [string, string, string, string?][] = [
+  ['상호',             'Company',         '주식회사 에이치에프에프에프', 'HFFF Co., Ltd.'],
+  ['대표자',           'CEO',             '구승범', 'Koo Seungbum'],
+  ['사업자등록번호',   'Business Reg.',   '846-81-02489'],
+  ['통신판매업신고',   'E-commerce Reg.', '제 2022-다산-1147 호', '2022-Dasan-1147'],
+  ['주소',             'Address',
+    '(12265) 경기도 남양주시 다산순환로 20, 10층 제비에이 10-006호 (다산동)',
+    'Room 10-006, Jebiei, 10F, 20 Dasansunhwan-ro, Namyangju-si, Gyeonggi-do 12265, Republic of Korea'],
+  ['대표 이메일',      'Email',           'applebuttercollege.official@gmail.com'],
+  ['개인정보보호책임자', 'Privacy Officer', '구승범', 'Koo Seungbum'],
+  ['구매안전서비스',   'Escrow',          'Toss Payments · A08-260827-0001'],
+  ['호스팅',           'Hosting',         'Vercel'],
 ]
 
 export default function Footer({ lang, dict }: Props) {
@@ -115,30 +119,32 @@ export default function Footer({ lang, dict }: Props) {
 
         </div>
 
-        {/* 사업자 정보 (접기) */}
-        <details className="group">
-          <summary className="list-none flex items-center gap-1 w-fit cursor-pointer text-xs text-ink-muted hover:text-ink transition-colors select-none">
-            Business Info
-            <span className="text-[10px] transition-transform duration-200 group-open:rotate-180 inline-block">▾</span>
-          </summary>
-          <div className="mt-3 flex flex-col gap-1.5">
-            {bizInfo.map(([label, value, intl]) => (
-              <div key={label} className="flex gap-3 text-xs text-ink-muted">
-                <span className="shrink-0 w-24 text-ink-muted/70">{label}</span>
-                <span>{lang === 'ko' ? value : intl ?? value}</span>
-              </div>
-            ))}
-            {/* 구매안전서비스(에스크로) 가입사실 확인 — 한국 계좌이체 전용 법적 표시 */}
-            {lang === 'ko' && (
-              <Link
-                href={`/${lang}/escrow`}
-                className="mt-1.5 w-fit text-xs text-ink-muted underline underline-offset-4 hover:text-ink transition-colors"
-              >
-                구매안전서비스 가입사실 확인 →
-              </Link>
-            )}
-          </div>
-        </details>
+        {/* 사업자 정보 (항상 표시 — 심사·전자상거래법 표시) */}
+        <div className="flex flex-col gap-1.5">
+          <p className={colTitle}>{lang === 'ko' ? '사업자 정보' : 'Business Info'}</p>
+          {bizInfo.map(([ko, en, value, intl]) => (
+            <div key={en} className="flex gap-3 text-xs text-ink-muted">
+              <span className="shrink-0 w-24 text-ink-muted/70 break-keep">{lang === 'ko' ? ko : en}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{lang === 'ko' ? value : intl ?? value}</span>
+            </div>
+          ))}
+          {/* 대표 전화는 국내 표시용(해외 필수 아님) — 해외 고객은 이메일·문의 게시판으로 안내 */}
+          {lang === 'ko' && (
+            <div className="flex gap-3 text-xs text-ink-muted">
+              <span className="shrink-0 w-24 text-ink-muted/70">대표 전화</span>
+              <a href="tel:01023398492" className="hover:text-ink transition-colors">010-2339-8492</a>
+            </div>
+          )}
+          {/* 구매안전서비스(에스크로) 가입사실 확인 — 한국 계좌이체 전용 법적 표시 */}
+          {lang === 'ko' && (
+            <Link
+              href={`/${lang}/escrow`}
+              className="mt-1.5 w-fit text-xs text-ink-muted underline underline-offset-4 hover:text-ink transition-colors"
+            >
+              구매안전서비스 가입사실 확인 →
+            </Link>
+          )}
+        </div>
 
         {/* 하단 바: 저작권 + 언어 */}
         <div className="flex flex-col sm:flex-row justify-between gap-3 border-t border-border pt-5">
