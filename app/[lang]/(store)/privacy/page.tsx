@@ -46,7 +46,7 @@ const content = {
 ## 7. 개인정보 보호책임자
 - 성명: 구승범
 - 이메일: applebuttercollege.official@gmail.com
-- 전화: 010-2339-8492
+- 전화: 010-8779-8642
 
 ## 8. 사업자 정보
 - 상호: 주식회사 에이치에프에프에프
@@ -137,7 +137,7 @@ Requests can be submitted through the customer board on our website and will be 
 ## 7. Chief Privacy Officer
 - Name: Koo Seungbum
 - Email: applebuttercollege.official@gmail.com
-- Phone: +82-10-2339-8492
+- Phone: +82-10-8779-8642
 
 ## 8. Business Information
 - Company name: HFFF Co., Ltd.
