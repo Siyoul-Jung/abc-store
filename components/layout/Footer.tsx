@@ -81,8 +81,8 @@ export default function Footer({ lang, dict }: Props) {
               </a>
               {/* 전화는 국내 통신판매 표시용. 해외 고객은 이메일·문의 게시판으로 안내 */}
               {lang === 'ko' && (
-                <a href="tel:01023398492" className="text-xs text-ink-muted hover:text-ink transition-colors w-fit">
-                  010-2339-8492
+                <a href="tel:01087798642" className="text-xs text-ink-muted hover:text-ink transition-colors w-fit">
+                  010-8779-8642
                 </a>
               )}
             </div>
@@ -132,7 +132,7 @@ export default function Footer({ lang, dict }: Props) {
           {lang === 'ko' && (
             <div className="flex gap-3 text-xs text-ink-muted">
               <span className="shrink-0 w-24 text-ink-muted/70">대표 전화</span>
-              <a href="tel:01023398492" className="hover:text-ink transition-colors">010-2339-8492</a>
+              <a href="tel:01087798642" className="hover:text-ink transition-colors">010-8779-8642</a>
             </div>
           )}
           {/* 구매안전서비스(에스크로) 가입사실 확인 — 한국 계좌이체 전용 법적 표시 */}

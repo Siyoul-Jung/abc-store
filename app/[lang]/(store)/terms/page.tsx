@@ -17,7 +17,7 @@ const content = {
 - 통신판매업 신고번호: 제 2022-다산-1147 호
 - 주소: 경기도 남양주시 다산순환로 20, 10층 제비에이 10-006호 (다산동)
 - 이메일: applebuttercollege.official@gmail.com
-- 전화: 010-2339-8492
+- 전화: 010-8779-8642
 
 ## 제3조 (정의)
 - '이용자'란 본 약관에 따라 회사가 제공하는 서비스를 이용하는 자를 말합니다.
@@ -106,7 +106,7 @@ These Terms set out the conditions and procedures for using the services provide
 - Mail-order business registration number: 2022-Dasan-1147
 - Address: Room 10-006, Jebiei, 10F, 20 Dasansunhwan-ro, Namyangju-si, Gyeonggi-do (Dasan-dong), Republic of Korea
 - Email: applebuttercollege.official@gmail.com
-- Phone: +82-10-2339-8492
+- Phone: +82-10-8779-8642
 
 ## Article 3 (Definitions)
 - "User" means any person who uses the services provided by the Company under these Terms.
